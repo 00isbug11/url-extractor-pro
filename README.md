@@ -7,20 +7,23 @@
 
 版本：`2.4`
 
-[![test](https://github.com/OWNER/url-extractor-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/url-extractor-pro/actions/workflows/ci.yml)
+[![test](https://github.com/00isbug11/url-extractor-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/00isbug11/url-extractor-pro/actions/workflows/ci.yml)
 
 ---
 
 ## 快速开始
 
 ```bash
-git clone https://github.com/OWNER/url-extractor-pro.git
+git clone https://github.com/00isbug11/url-extractor-pro.git
 cd url-extractor-pro
 npm test          # 30 个用例：core.js 单元测试 + 弹窗冒烟测试
-npm run build     # 生成可上传商店的 url-extractor-pro-2.4.zip
+npm run build     # 生成 dist/url-extractor-pro-2.4.zip（可直接上传商店）
 ```
 
 不装 Node 也能用：`chrome://extensions/` → 开发者模式 → 加载已解压的扩展程序 → 选本目录。
+
+不想自己打包：到 [Actions](https://github.com/00isbug11/url-extractor-pro/actions/workflows/ci.yml)
+选最近一次成功的 run，下载 `url-extractor-pro-zip` 附件即可。
 
 ---
 
@@ -159,7 +162,7 @@ icon32.png            工具栏图标（32×32）
 icon48.png            扩展管理页图标（48×48）
 icon128.png           商店列表图标（128×128）
 tests/                 Node 单元测试与弹窗冒烟测试（不入打包，留给开发用）
-build.ps1              打包脚本：生成可直接上传商店的 zip
+build.ps1              打包脚本：生成 dist/url-extractor-pro-<version>.zip（可直接上传商店）
 package.json           npm 脚本入口（test / build），仅开发用
 .github/workflows/     GitHub Actions：跑测试 + 打包 zip 作为 artifact
 README.md             本文件
