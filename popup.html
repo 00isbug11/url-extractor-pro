@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h3>📋 URL 提取器 Pro</h3>
+
+  <!-- 主操作区：范围选择 + 提取 + 撤销 -->
+  <div class="row">
+    <select id="scope">
+      <option value="current" selected>当前窗口</option>
+      <option value="all">所有窗口</option>
+    </select>
+    <button id="extract">提取所有 URL</button>
+    <button id="undo" class="gray" disabled>撤销</button>
+  </div>
+
+  <!-- 导出与标签页工具 -->
+  <div class="row">
+    <button id="copy">复制</button>
+    <button id="txt">TXT</button>
+    <button id="json">JSON</button>
+    <button id="cleanup" class="gray">清理重复标签页</button>
+  </div>
+
+  <!-- 历史记录提取区 -->
+  <div class="row hist-bar">
+    <input id="hist-keyword" type="text" placeholder="关键词（匹配标题或 URL，可空）">
+    <select id="hist-range">
+      <option value="today">今天</option>
+      <option value="3">近 3 天</option>
+      <option value="7" selected>近 7 天</option>
+      <option value="30">近 30 天</option>
+      <option value="0">全部</option>
+    </select>
+    <select id="hist-limit">
+      <option value="100">前 100</option>
+      <option value="500" selected>前 500</option>
+      <option value="1000">前 1000</option>
+      <option value="5000">前 5000</option>
+    </select>
+  </div>
+  <div class="row hist-bar">
+    <button id="hist-btn" class="teal">🕘 提取历史记录</button>
+    <label><input type="checkbox" id="hist-merge" checked> 合并到现有列表</label>
+  </div>
+
+  <!-- 筛选区 -->
+  <div class="row">
+    <input id="filter" type="text" placeholder="🔍 关键词筛选（不影响数据）">
+    <label class="switch">
+      <input type="checkbox" id="dedupe">
+      <span>去重</span>
+    </label>
+    <span id="count-hint" class="hint"></span>
+  </div>
+
+  <!-- 结果列表 -->
+  <div id="url-list">点击"提取"开始</div>
+
+  <!-- 批量打开输入区 -->
+  <textarea id="input-area" placeholder="粘贴 URL（每行一个）或 JSON，用于批量打开"></textarea>
+
+  <div class="row">
+    <label>打开来源
+      <select id="open-source">
+        <option value="input" selected>输入框</option>
+        <option value="list">当前列表</option>
+      </select>
+    </label>
+    <button id="fill-input" class="gray">列表→输入框</button>
+    <button id="clear-input" class="gray">清空输入框</button>
+    <label><input type="checkbox" id="skipOpen" checked> 跳过已打开的</label>
+  </div>
+
+  <div class="row">
+    <button id="importBtn" class="gray">导入文件</button>
+    <button id="open" class="green">🚀 批量打开</button>
+    <button id="stop" class="red" hidden>⏹ 停止</button>
+    <label><input type="checkbox" id="newWindow"> 新窗口</label>
+    <label>间隔
+      <select id="delay">
+        <option value="0">无</option>
+        <option value="300" selected>300ms</option>
+        <option value="800">800ms</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="status">就绪</div>
+  <input type="file" id="file-input" accept=".json,.txt" hidden>
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "url-extractor-pro",
+  "version": "2.4.0",
+  "private": true,
+  "description": "Chrome / Edge 扩展：提取标签页与历史记录 URL，筛选、去重、批量打开、JSON 导出",
+  "scripts": {
+    "test": "node --test tests/core.test.js tests/popup.smoke.test.js",
+    "build": "powershell -ExecutionPolicy Bypass -File ./build.ps1"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "url",
+    "tabs",
+    "history"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

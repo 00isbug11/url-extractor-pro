@@ -1,0 +1,54 @@
+name: test
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  node-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: 单元测试 + 弹窗冒烟测试
+        run: npm test
+
+      - name: 校验 manifest.json 可解析且为 MV3
+        run: |
+          node -e "
+          const m = require('./manifest.json');
+          if (m.manifest_version !== 3) { console.error('manifest_version 必须为 3'); process.exit(1); }
+          const fs = require('fs');
+          for (const f of ['background.js','core.js','popup.html','popup.js','popup.css',
+                           'icon16.png','icon32.png','icon48.png','icon128.png']) {
+            if (!fs.existsSync(f)) { console.error('缺少运行时文件: ' + f); process.exit(1); }
+          }
+          console.log('manifest OK, version ' + m.version);
+          "
+
+  package:
+    runs-on: windows-latest
+    needs: node-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 打包商店 zip
+        shell: pwsh
+        run: ./build.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: url-extractor-pro-zip
+          path: url-extractor-pro-*.zip
+          if-no-files-found: error

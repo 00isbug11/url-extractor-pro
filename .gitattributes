@@ -1,0 +1,7 @@
+# 统一换行，避免 Windows 提交带 CRLF 导致 CI / diff 噪声
+* text=auto eol=lf
+
+*.png binary
+*.zip binary
+*.crx binary
+*.ps1 text eol=crlf

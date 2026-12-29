@@ -1,0 +1,43 @@
+body { width: 460px; font-family: "Microsoft YaHei", sans-serif; padding: 12px; margin: 0; }
+h3 { margin: 0 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; align-items: center; }
+button {
+  padding: 6px 12px; cursor: pointer; border: none; border-radius: 4px;
+  color: #fff; background: #1a73e8; font-size: 13px;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+#copy { background: #ea4335; }
+#txt  { background: #fbbc05; color: #333; }
+#json { background: #a142f4; }
+#open { background: #34a853; }
+#stop { background: #d93025; }
+.gray  { background: #5f6368; }
+.red   { background: #d93025; }
+.green { background: #34a853; }
+.teal  { background: #00897b; }
+
+input[type=text], textarea {
+  font-size: 12px; padding: 5px; border: 1px solid #ddd; border-radius: 4px;
+}
+#filter { flex: 1; min-width: 140px; }
+textarea { width: 100%; height: 68px; box-sizing: border-box; resize: vertical; }
+label, select { font-size: 12px; }
+.switch { display: flex; align-items: center; gap: 3px; cursor: pointer; }
+.hint { font-size: 11px; color: #666; margin-left: auto; }
+
+/* 历史记录提取区 */
+.hist-bar { background: #f6f8fa; padding: 6px; border-radius: 4px; }
+#hist-keyword { flex: 1; min-width: 120px; }
+.meta { font-weight: normal; color: #999; font-size: 11px; }
+
+#status { font-size: 12px; color: #555; margin-top: 6px; min-height: 16px; }
+#status.err { color: #d93025; }
+
+#url-list {
+  max-height: 200px; overflow-y: auto; margin: 6px 0;
+  border: 1px solid #ddd; border-radius: 4px; padding: 6px;
+}
+.url-item { padding: 5px 4px; border-bottom: 1px solid #eee; font-size: 12px; word-break: break-all; }
+.url-item strong { display: block; margin-bottom: 2px; }
+.url-item a { color: #1a73e8; text-decoration: none; }
+.url-item a:hover { text-decoration: underline; }
