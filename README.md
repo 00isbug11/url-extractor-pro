@@ -8,6 +8,24 @@
 版本：`2.4`
 
 [![test](https://github.com/00isbug11/url-extractor-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/00isbug11/url-extractor-pro/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+
+**[⬇ 下载最新版](https://github.com/00isbug11/url-extractor-pro/releases/latest)** ·
+**[隐私政策](https://00isbug11.github.io/url-extractor-pro/privacy.html)** ·
+**[项目主页](https://00isbug11.github.io/url-extractor-pro/)**
+
+---
+
+## 安装（普通用户）
+
+从 [Releases](https://github.com/00isbug11/url-extractor-pro/releases/latest) 下载
+`url-extractor-pro-<version>.zip`，解压后：
+
+1. 打开 `chrome://extensions/`（Edge 为 `edge://extensions/`）
+2. 开启右上角「开发者模式」
+3. 点「加载已解压的扩展程序」，选择解压后的目录
+
+最低浏览器版本：Chrome 102（`storage.session` 的要求）。
 
 ---
 
@@ -165,6 +183,8 @@ tests/                 Node 单元测试与弹窗冒烟测试（不入打包，�
 build.ps1              打包脚本：生成 dist/url-extractor-pro-<version>.zip（可直接上传商店）
 package.json           npm 脚本入口（test / build），仅开发用
 .github/workflows/     GitHub Actions：跑测试 + 打包 zip 作为 artifact
+scripts/               push-to-github.ps1（建仓推送）、fix-github-hosts.ps1（DNS 修复）
+docs/                  GitHub Pages 站点：index.html 首页 + privacy.html 隐私政策
 README.md             本文件
 PRIVACY.md            隐私政策（上架时需发布到公网并提供 URL）
 STORE_SUBMISSION.md   商店提交文案：单用途、权限用途、数据申报、描述、截图清单
