@@ -47,8 +47,15 @@ jobs:
         shell: pwsh
         run: ./build.ps1
 
+      - name: 确认 zip 已生成
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem -Path dist -Filter 'url-extractor-pro-*.zip' -ErrorAction SilentlyContinue
+          if (-not $zip) { Write-Error '打包未生成 zip'; exit 1 }
+          Write-Host "生成: $($zip.FullName) ($($zip.Length) bytes)"
+
       - uses: actions/upload-artifact@v4
         with:
           name: url-extractor-pro-zip
-          path: url-extractor-pro-*.zip
+          path: dist/url-extractor-pro-*.zip
           if-no-files-found: error

@@ -2,7 +2,7 @@
 # Only runtime files are packaged: no docs (*.md) and no tests/ directory.
 #
 # Usage:  powershell -ExecutionPolicy Bypass -File .\build.ps1
-# Output: ..\url-extractor-pro-<version>.zip
+# Output: dist\url-extractor-pro-<version>.zip
 
 $ErrorActionPreference = 'Stop'
 
@@ -42,7 +42,14 @@ if ($missing.Count) {
     throw ("Missing required file(s): " + ($missing -join ', '))
 }
 
-$dst = Join-Path (Split-Path -Parent $src) "url-extractor-pro-$version.zip"
+# 输出到仓库内的 dist/，这样 CI 的 upload-artifact 在仓库根目录就能匹配到。
+# dist/ 已列入 .gitignore，不会污染提交。
+$dist = Join-Path $src 'dist'
+if (-not (Test-Path -LiteralPath $dist)) {
+    New-Item -ItemType Directory -Path $dist -Force | Out-Null
+}
+
+$dst = Join-Path $dist "url-extractor-pro-$version.zip"
 if (Test-Path -LiteralPath $dst) { Remove-Item -LiteralPath $dst -Force }
 
 Compress-Archive -LiteralPath $files -DestinationPath $dst -CompressionLevel Optimal
